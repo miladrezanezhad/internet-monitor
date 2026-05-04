@@ -1,0 +1,17 @@
+# Get weather for Tehran
+curl "http://localhost:8000/api/v1/weather/Tehran?country=ir"
+
+# Force refresh from API (bypass cache)
+curl "http://localhost:8000/api/v1/weather/Tehran?country=ir&force_refresh=true"
+
+# Get cache statistics
+curl "http://localhost:8000/api/v1/cache/stats"
+
+# Clear cache for specific city
+curl -X DELETE "http://localhost:8000/api/v1/weather/cache/Tehran_ir"
+
+# Clear all cache
+curl -X DELETE "http://localhost:8000/api/v1/weather/cache"
+
+# Health check
+curl "http://localhost:8000/api/v1/health"
